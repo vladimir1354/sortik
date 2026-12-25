@@ -1,0 +1,9 @@
+{
+  "name": "Сортик",
+  "short_name": "Сортик",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F7F5",
+  "theme_color": "#0B6B50",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
