@@ -1,12 +1,13 @@
-const CACHE = "sortik-v1";
-
+const CACHE = "sortik-v2";
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(caches.open(CACHE).then(async cache => {
-    const saved = await cache.match(e.request);
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || (u.origin !== location.origin && u.host !== "cdnjs.cloudflare.com")) return;
+  e.respondWith(caches.open(CACHE).then(async c => {
+    const saved = await c.match(e.request);
     if (saved) return saved;
     const res = await fetch(e.request);
-    if (res.ok) cache.put(e.request, res.clone());
+    if (res.ok) c.put(e.request, res.clone());
     return res;
   }));
 });
