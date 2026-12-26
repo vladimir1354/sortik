@@ -4,83 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B6B50">
-<title>Сортик — куда выбросить?</title>
-<link rel="stylesheet" href="style.css">
-<script src="tf.min.js"></script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Сортик</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
-<div class="app">
+<div id="splash"><img src="icon.png" alt=""><b>Сортик</b><i></i></div>
 
-  <!-- ===== Сканер ===== -->
+<div class="app">
   <section class="screen active" id="screen-scan">
     <header class="hero">
       <div class="hero-top">
-        <div class="brand">
-          <span class="logo"><!-- сюда логотип: <img src="icons/logo.svg" alt=""> --></span>
-          <span class="brand-name">Сортик</span>
-        </div>
+        <span class="brand-name">Сортик</span>
         <div class="pill" id="status"><span class="dot"></span><span id="statusText">Загрузка модели</span></div>
       </div>
       <h1>Куда выбросить?</h1>
-      <p>Сфотографируйте отход, и мы подскажем, в какой контейнер его отправить.</p>
+      <p>Сфотографируйте отход, и мы подскажем контейнер.</p>
       <div class="actions disabled" id="actions">
-        <label class="btn white">
-          <span class="ico"><!-- иконка камеры --></span>Сфотографировать
-          <input type="file" id="cam" accept="image/*" capture="environment">
-        </label>
-        <label class="btn outline">
-          <span class="ico"><!-- иконка галереи --></span>Выбрать из галереи
-          <input type="file" id="gal" accept="image/*">
-        </label>
+        <label class="btn white">Сфотографировать<input type="file" id="cam" accept="image/*" capture="environment"></label>
+        <label class="btn outline">Выбрать из галереи<input type="file" id="gal" accept="image/*"></label>
       </div>
     </header>
-
     <div class="content">
       <div class="sec-head"><h3>Что куда</h3></div>
       <div class="hscroll" id="binsRow"></div>
-
-      <div class="sec-head"><h3>Недавно</h3><button class="link" data-go="history">Все</button></div>
+      <div class="sec-head"><h3>Недавно</h3><button class="link" data-go="profile">Все</button></div>
       <div class="hscroll" id="recentRow"></div>
-
       <div class="daytip"><b>Совет дня</b><p id="dayTip"></p></div>
+      <div id="guideBody" hidden></div>
     </div>
   </section>
 
-  <!-- ===== История ===== -->
-  <section class="screen" id="screen-history">
-    <div class="page-head"><h2>История</h2></div>
-    <div class="content" id="historyBody"></div>
-  </section>
-
-  <!-- ===== Гид ===== -->
-  <section class="screen" id="screen-guide">
-    <div class="page-head"><h2>Гид по контейнерам</h2></div>
+  <section class="screen" id="screen-map">
+    <div class="page-head"><h2>Карта</h2></div>
     <div class="content">
-      <div id="guideBody"></div>
-      <p class="foot">Правила раздельного сбора отличаются в разных городах. Уточняйте у местного оператора по вывозу отходов.</p>
+      <div id="map"></div>
+      <button class="btn solid" id="find">Искать контейнеры здесь</button>
+      <button class="btn soft" id="me">Где я</button>
+      <p class="foot" id="mapInfo"></p>
     </div>
   </section>
 
+  <section class="screen" id="screen-profile">
+    <div class="page-head"><h2>Профиль</h2></div>
+    <div class="content">
+      <input id="name" maxlength="20" placeholder="Ваше имя">
+      <div class="stats" id="myStats"></div>
+      <div class="sec-head"><h3>История</h3></div>
+      <div id="historyBody"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-top">
+    <div class="page-head"><h2>Рейтинг</h2></div>
+    <div class="content"><div id="board"></div><p class="foot">Демо-данные: кроме вас, участники вымышленные.</p></div>
+  </section>
 </div>
 
-<nav class="tabbar">
-  <div class="tabbar-in">
-    <button class="tab active" data-tab="scan"><span class="ico"><!-- иконка сканера --></span><span>Сканер</span></button>
-    <button class="tab" data-tab="history"><span class="ico"><!-- иконка истории --></span><span>История</span></button>
-    <button class="tab" data-tab="guide"><span class="ico"><!-- иконка гида --></span><span>Гид</span></button>
-  </div>
-</nav>
+<nav class="tabbar"><div class="tabbar-in">
+  <button class="tab active" data-tab="scan">Сканер</button>
+  <button class="tab" data-tab="map">Карта</button>
+  <button class="tab" data-tab="profile">Профиль</button>
+  <button class="tab" data-tab="top">Рейтинг</button>
+</div></nav>
 
 <div class="sheet-back" id="back"></div>
-<div class="sheet" id="sheet">
-  <div class="grab"></div>
-  <div id="sheetBody"></div>
-</div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
+<script src="tf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="app.js"></script>
+<script src="extra.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
