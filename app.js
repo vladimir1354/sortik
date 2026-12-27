@@ -51,7 +51,7 @@ function setStatus(cls, text) { pill.className = "pill " + cls; statusText.textC
 
 async function loadModel() {
   try {
-    model = await tf.loadGraphModel("model/model.json");
+    model = await tf.loadGraphModel("model.json");
     tf.tidy(() => model.predict(tf.zeros([1, 224, 224, 3])).dataSync()); // прогрев
     setStatus("ok", "Готово к работе");
     actions.classList.remove("disabled");
