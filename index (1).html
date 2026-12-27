@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#19221a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Сортик</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<div id="splash"><svg viewBox="0 0 240 220" width="240" stroke="#19231a" stroke-width="2.4" stroke-linejoin="round" fill="none" aria-hidden="true">
+<ellipse cx="120" cy="194" rx="75" ry="12" fill="#34432c" stroke="none"/><path d="m60 100 121 1-13 81H71Z" fill="#a9aa62"/>
+<g class="pop"><g transform="rotate(-21 86 100)"><path d="M77 63h16v20l9 12v33H69V95l8-12Z" fill="#b8d8a0"/><rect x="76" y="59" width="18" height="8" rx="2" fill="#d9f58d"/><path d="M69 100h33v14H69Z" fill="#ecf2cb"/></g>
+<g transform="rotate(13 126 103)"><path d="m108 77 38 1-3 8 4 45-39-1 3-8-3-37Z" fill="#e9a694"/><path d="M111 88h33v25h-33Z" fill="#f8d0b7"/></g>
+<path d="M157 112c-4-11-6-26-1-38 2 15 6 20 10 25 8-8 12-16 13-25 9 18-1 31-8 38 11-4 16-8 20-16-1 15-9 23-26 26Z" fill="#f5dc76"/></g>
+<path class="bag" d="m60 100 17 11 15-5 24 9 21-10 23 6 21-10-10 80-15 12H80l-11-11Z" fill="#e7c884"/></svg><b>сортик<em>.</em></b><p>Меньше мусора. Больше пользы.</p></div>
+<div class="app">
+ <section class="screen active" id="screen-scan">
+<header class="top"><span class="brand-name">сортик<em>.</em></span><div class="pill" id="status"><span class="dot"></span><span id="statusText">Загрузка модели</span></div></header>
+<div class="content"><div class="hero2"><svg class="art" viewBox="30 10 100 140" aria-hidden="true"><g transform="rotate(23 79 79)" stroke="#19231a" stroke-width="2.5" stroke-linejoin="round"><path d="M70 33h20v15c0 7 12 11 12 21v49c0 6-4 9-9 9H67c-5 0-9-3-9-9V69c0-10 12-14 12-21Z" fill="#e9f1c3"/><rect x="68" y="25" width="24" height="13" rx="3" fill="#c6e678"/><path d="M58 76c15 3 30 3 44 0v25c-14 4-29 4-44 0Z" fill="#c9ef79"/></g><path d="M118 36c0 7-3 10-10 10 7 0 10 3 10 10 0-7 3-10 10-10-7 0-10-3-10-10Z" fill="#daf68d"/></svg><h1>Что будем<br>сортировать?</h1><p>Наведи камеру на предмет</p>
+<div class="actions disabled" id="actions"><label class="btn lime">Сфотографировать<input type="file" id="cam" accept="image/*" capture="environment" hidden></label><label class="btn ghost">Выбрать из галереи<input type="file" id="gal" accept="image/*" hidden></label></div></div>
+<div class="sec-head"><h3>Категории</h3></div><div id="binsRow"></div>
+<div class="sec-head"><h3>Недавние сканы</h3><button class="link" data-go="profile">Все</button></div><div id="recentRow"></div>
+<div class="daytip"><b>Совет Сортика</b><p id="dayTip"></p></div><div id="guideBody" hidden></div></div></section>
+<section class="screen" id="screen-map"><div class="content">
+  <h2>Карта</h2><div class="chips" id="kinds"></div>
+  <iframe id="ymap" title="Яндекс Карты" allow="geolocation"></iframe>
+  <a class="btn solid" id="openY" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+  <button class="btn soft" id="me">Искать рядом со мной</button>
+ </div></section>
+ <section class="screen" id="screen-profile"><div class="content">
+  <h2>Профиль</h2><div id="account"></div><div class="stats" id="myStats"></div>
+  <div class="sec-head"><h3>История</h3></div><div id="historyBody"></div>
+ </div></section>
+ <section class="screen" id="screen-top"><div class="content">
+  <h2>Рейтинг</h2><div id="board"></div><p class="foot">Демо: кроме вас, участники вымышленные.</p>
+ </div></section>
+</div>
+<nav class="tabbar"><div class="tabbar-in">
+ <button class="tab active" data-tab="scan"><svg class="i" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M7 12h10"/></svg>Сканер</button><button class="tab" data-tab="map"><svg class="i" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0M10 10h4"/></svg>Карта</button>
+ <button class="tab" data-tab="profile"><svg class="i" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>Профиль</button><button class="tab" data-tab="top"><svg class="i" viewBox="0 0 24 24"><path d="M8 3h8v8a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v5m-4 1h8"/></svg>Рейтинг</button>
+</div></nav>
+<div class="sheet-back" id="back"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<script src="tf.min.js"></script><script src="app.js"></script><script src="extra.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
