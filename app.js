@@ -1,7 +1,7 @@
 const CLASSES = ["battery", "biological", "brown-glass", "cardboard", "clothes",
   "green-glass", "metal", "paper", "plastic", "shoes", "trash", "white-glass"];
 
-// Контейнеры. В поле icon можно указать путь к своей иконке, например "icons/paper.svg"
+
 const BINS = {
   paper:   { name: "Макулатура",     color: "#CFE0FF", icon: "" },
   plastic: { name: "Пластик",        color: "#FFF0B3", icon: "" },
@@ -46,7 +46,7 @@ const pct = p => Math.round(p * 100) + "%";
 const binIcon = b => b.icon ? `<img src="${b.icon}" alt="">` : "";
 const fmtTime = t => new Date(t).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
-/* ---------- модель ---------- */
+/* модель */
 function setStatus(cls, text) { pill.className = "pill " + cls; statusText.textContent = text; }
 
 async function loadModel() {
@@ -61,7 +61,7 @@ async function loadModel() {
   }
 }
 
-/* ---------- панель снизу ---------- */
+/* панель снизу */
 const back = $("back"), sheet = $("sheet"), sheetBody = $("sheetBody");
 
 function openSheet(html) {
@@ -105,7 +105,7 @@ function resultHTML(r) {
     </div>`;
 }
 
-/* ---------- история ---------- */
+/* история */
 function loadHistory() { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) { return []; } }
 function saveHistory(h) { try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {} }
 
@@ -160,7 +160,7 @@ function showFromHistory(i) {
 $("recentRow").addEventListener("click", e => { const c = e.target.closest("[data-i]"); if (c) showFromHistory(+c.dataset.i); });
 $("historyBody").addEventListener("click", e => { const c = e.target.closest("[data-i]"); if (c) showFromHistory(+c.dataset.i); });
 
-/* ---------- контейнеры и гид ---------- */
+/* контейнеры и гид */
 function itemsByBin() {
   const g = {};
   Object.values(ITEMS).forEach(it => { (g[it.bin] = g[it.bin] || []).push(it.name); });
@@ -196,7 +196,7 @@ function renderGuide() {
      </details>`).join("");
 }
 
-/* ---------- классификация ---------- */
+/* классификация */
 function onFile(e) {
   const f = e.target.files[0];
   e.target.value = "";
@@ -231,7 +231,7 @@ async function analyze(img, url) {
   renderRecent();
 }
 
-/* ---------- вкладки ---------- */
+/* вкладки */
 function go(tab) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === "screen-" + tab));
@@ -241,7 +241,7 @@ function go(tab) {
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => go(t.dataset.tab)));
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
 
-/* ---------- старт ---------- */
+/* старт */
 $("cam").addEventListener("change", onFile);
 $("gal").addEventListener("change", onFile);
 $("dayTip").textContent = TIPS[new Date().getDate() % TIPS.length];
